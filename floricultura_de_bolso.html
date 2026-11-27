@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Floricultura de Bolso — 25 Flores Medicinais e Ornamentais</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Roboto Mono"', 'monospace'],
+                        serif: ['"Roboto Mono"', 'monospace'],
+                        mono: ['"Roboto Mono"', 'monospace'],
+                    },
+                    colors: {
+                        lilac: {
+                            50: '#fcfaff',
+                            100: '#f6f0fd',
+                            200: '#ede2fa',
+                            300: '#dfd0f5',
+                            400: '#cbb3ec',
+                            500: '#b392e0',
+                            600: '#9873cc',
+                            700: '#7b58ad',
+                            800: '#5c4185',
+                            900: '#3f2c5c',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-lilac-100 text-lilac-900 font-sans antialiased min-h-screen flex flex-col selection:bg-lilac-300 selection:text-lilac-900">
+
+    <header class="border-b border-lilac-200 bg-lilac-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
+            <div class="flex flex-col items-center text-center max-w-3xl mx-auto">
+                <h1 class="font-serif text-3xl sm:text-5xl font-bold text-lilac-900 tracking-tight">
+                    Floricultura de Bolso
+                </h1>
+            </div>
+        </div>
+    </header>
+
+    <!-- barra  -->
+    <section class="sticky top-0 z-30 bg-lilac-50/95 backdrop-blur-md border-b border-lilac-200 py-4">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col lg:flex-row gap-4 justify-between items-stretch lg:items-center">
+                
+                <!-- botoes  -->
+                <div class="flex flex-wrap gap-2" role="group" aria-label="Filtrar flores por categoria">
+                    <button onclick="setFilter('todas')" id="btn-todas"
+                        class="filter-btn active flex-1 sm:flex-none px-4 py-2.5 rounded-xl text-sm font-semibold transition-colors duration-200 flex items-center justify-center gap-2 bg-lilac-500 text-white border border-lilac-400">
+                        <span>Todas</span>
+                        <span id="count-todas" class="px-2 py-0.5 text-xs rounded-full bg-lilac-600/40 text-white">25</span>
+                    </button>
+
+                    <button onclick="setFilter('medicinal')" id="btn-medicinal"
+                        class="filter-btn flex-1 sm:flex-none px-4 py-2.5 rounded-xl text-sm font-semibold transition-colors duration-200 flex items-center justify-center gap-2 bg-white text-lilac-800 hover:bg-lilac-200/70 border border-lilac-200">
+                        <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                        <span>Medicinais</span>
+                        <span id="count-medicinal" class="px-2 py-0.5 text-xs rounded-full bg-lilac-100 text-lilac-700">18</span>
+                    </button>
+
+                    <button onclick="setFilter('ornamental')" id="btn-ornamental"
+                        class="filter-btn flex-1 sm:flex-none px-4 py-2.5 rounded-xl text-sm font-semibold transition-colors duration-200 flex items-center justify-center gap-2 bg-white text-lilac-800 hover:bg-lilac-200/70 border border-lilac-200">
+                        <span class="w-2 h-2 rounded-full bg-purple-400"></span>
+                        <span> Não Medicinais</span>
+                        <span id="count-ornamental" class="px-2 py-0.5 text-xs rounded-full bg-lilac-100 text-lilac-700">7</span>
+                    </button>
+
+                    <button onclick="setFilter('buque')" id="btn-buque"
+                        class="filter-btn flex-1 sm:flex-none px-4 py-2.5 rounded-xl text-sm font-semibold transition-colors duration-200 flex items-center justify-center gap-2 bg-white text-lilac-800 hover:bg-lilac-200/70 border border-lilac-200">
+                        <span>Montar Buquê</span>
+                    </button>
+                </div>
+
+                <!-- busca  -->
+                <div id="searchContainer" class="relative w-full lg:w-80">
+                    <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-lilac-500">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                        </svg>
+                    </div>
+                    <input type="text" id="searchInput" oninput="handleSearch()"
+                        placeholder="Buscar por nome, origem ou uso..."
+                        class="w-full pl-10 pr-9 py-2.5 bg-white border border-lilac-200 rounded-xl text-sm text-lilac-900 placeholder-lilac-400 focus:outline-none focus:border-lilac-400 transition-colors">
+                    <button id="clearSearchBtn" onclick="clearSearch()" class="hidden absolute inset-y-0 right-0 pr-3 flex items-center text-lilac-400 hover:text-lilac-700">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                        </svg>
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- flores -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 pb-14">
+        
+       
+        <div id="resultsHeader" class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-6 pb-3 border-b border-lilac-200">
+    <h2 id="sectionTitle" class="font-serif text-xl sm:text-2xl font-semibold text-lilac-900">
+        Todas as Flores
+    </h2>
+    <p id="resultsCounter" class="text-sm text-lilac-700">
+        Exibindo todas
+    </p>
+</div>
+
+        <!-- buque -->
+        <section id="buqueSection" class="hidden max-w-3xl mx-auto text-center py-6">
+           <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-6">
+    <div>
+        <img src="./imagens/gato%20matimatika.png"
+             class="w-full h-auto object-contain">
+    </div>
+
+    <div>
+        <img src="./imagens/gato%20fogo.png"
+             class="w-full h-auto object-contain">
+    </div>
+</div>
+
+            <p class="text-base sm:text-lg font-semibold text-lilac-900 bg-lilac-100 border border-lilac-200 rounded-2xl px-6 py-5 leading-relaxed">
+                nao tem por motivos de limitação intelectual  
+            </p>
+        </section>
+
+       
+        <div id="flowersGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+          
+        </div>
+
+        <!-- vazio -->
+        <div id="emptyState" class="hidden text-center py-16 px-4 bg-white rounded-3xl border border-lilac-200">
+            <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-lilac-100 flex items-center justify-center text-lilac-600">
+                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                </svg>
+            </div>
+            <h3 class="text-lg font-semibold text-lilac-900 mb-1">Nenhuma flor encontrada</h3>
+            <p class="text-lilac-700 text-sm mb-5">Tente buscar por outro nome</p>
+            <button onclick="resetAllFilters()" class="px-5 py-2.5 bg-lilac-500 hover:bg-lilac-600 text-white text-sm font-medium rounded-xl transition-colors">
+                Mostrar todas 
+            </button>
+        </div>
+    </main>
+
+    <!-- flor -->
+    <div id="flowerModal" class="fixed inset-0 z-50 hidden overflow-y-auto" aria-labelledby="modal-title" role="dialog" aria-modal="true">
+        <!-- fundo  -->
+        <div class="fixed inset-0 bg-lilac-900/45 backdrop-blur-sm transition-opacity" onclick="closeModal()"></div>
+        <div class="flex min-h-full items-center justify-center p-4 sm:p-6">
+            <div class="relative w-full max-w-2xl bg-lilac-50 border border-lilac-200 rounded-3xl overflow-hidden text-lilac-900 transform transition-all">
+                <button onclick="closeModal()" aria-label="Fechar detalhes"
+                    class="absolute top-4 right-4 z-20 p-2.5 rounded-full bg-white/90 hover:bg-white text-lilac-900 border border-lilac-200 transition-colors">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </button>
+                <div class="relative h-64 sm:h-72 w-full bg-lilac-200 overflow-hidden">
+                    <img id="modalImage" src="" alt="" class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-t from-lilac-50 via-lilac-50/25 to-transparent"></div>
+                    
+                    <div class="absolute bottom-4 left-6 right-6 flex flex-wrap items-end justify-between gap-2">
+                        <div>
+                            <span id="modalBadge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold mb-2">
+                            </span>
+                            <h2 id="modalTitle" class="font-serif text-2xl sm:text-3xl font-bold text-lilac-900 leading-tight"></h2>
+                            <p id="modalScientific" class="text-sm italic text-lilac-700"></p>
+                        </div>
+                    </div>
+                </div>
+                <div class="p-6 sm:p-8 space-y-6">
+                    
+                    <!-- origem e formas  -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 bg-white p-4 rounded-2xl border border-lilac-200">
+                        <div>
+                            <span class="text-xs uppercase tracking-wider text-lilac-600 font-semibold block mb-1">Origem Geográfica</span>
+                            <p id="modalOrigin" class="text-sm font-medium text-lilac-900"></p>
+                        </div>
+                        <div>
+                            <span class="text-xs uppercase tracking-wider text-lilac-600 font-semibold block mb-1">Formas Principais de Uso</span>
+                            <p id="modalForms" class="text-sm font-medium text-lilac-800"></p>
+                        </div>
+                    </div>
+                    <!-- caracteristicas -->
+                    <div>
+                        <h3 class="text-sm uppercase tracking-wider text-lilac-700 font-semibold mb-2">
+                            <span id="modalPropsTitle">Propriedades e Benefícios</span>
+                        </h3>
+                        <p id="modalProperties" class="text-lilac-800 text-sm sm:text-base leading-relaxed"></p>
+                    </div>
+
+                    <!-- como usar -->
+                    <div class="bg-lilac-100/80 border border-lilac-200 rounded-2xl p-5">
+                        <h3 class="text-sm uppercase tracking-wider text-lilac-800 font-semibold mb-2">
+                            <span id="modalUsageTitle">Como Usar e Preparar</span>
+                        </h3>
+                        <p id="modalHowToUse" class="text-lilac-900 text-sm sm:text-base leading-relaxed"></p>
+                    </div>
+
+                    <!-- toxicidade -->
+                    <div id="modalCautionBox" class="bg-rose-50 border border-rose-200 rounded-2xl p-4 flex items-start gap-3">
+                        <svg class="w-5 h-5 text-rose-500 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path>
+                        </svg>
+                        <div class="text-xs sm:text-sm text-rose-900">
+                            <strong class="text-rose-700 font-semibold">Precauções e Cuidados:</strong>
+                            <span id="modalPrecautions"></span>
+                        </div>
+                    </div>
+
+                    <!-- botao de baixo -->
+                    <div class="pt-2 flex justify-end">
+                        <button onclick="closeModal()" class="w-full sm:w-auto px-6 py-2.5 bg-lilac-500 hover:bg-lilac-600 text-white font-semibold text-sm rounded-xl transition-colors">
+                            Fechar Detalhes
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <script>
+       
+        const floresData = [
+            // --- medicinais até 18 ---
+            {
+                id: 1,
+                nome: "Lavanda (Alfazema)",
+                cientifico: "Lavandula angustifolia",
+                categoria: "medicinal",
+                origem: "Região do Mediterrâneo (Europa)",
+                formasUso: "Chá, Óleo Essencial, Sachês, Banho Relaxante",
+                imagem: "https://commons.wikimedia.org/wiki/Special:FilePath/Lavandula_angustifolia_002.JPG?width=600",
+                corFallback: "#7e22ce",
+                resumoUso: "Calmante natural para ansiedade, insônia, dores de cabeça e cicatrização leve da pele.",
+                propriedades: "Rica em linalol e acetato de linalila, possui ação ansiolítica, sedativa suave, antisséptica, analgésica e anti-inflamatória.",
+                comoUsar: "Infusão (Chá): Adicione 1 colher de chá de flores secas em 200 ml de água fervente, abafe por 5 a 10 minutos e coe antes de dormir. Uso tópico: Dilua 2 gotas de óleo essencial em 1 colher de sopa de óleo vegetal (como amêndoas ou coco) para massagear têmporas ou aliviar picadas de insetos.",
+                precaucoes: "O óleo essencial puro não deve ser ingerido nem aplicado sem diluição em grandes áreas da pele. Gestantes devem consultar um médico."
+            },
+            {
+                id: 2,
+                nome: "Camomila",
+                cientifico: "Matricaria chamomilla",
+                categoria: "medicinal",
+                origem: "Europa e Ásia Ocidental",
+                formasUso: "Infusão, Compressa Ocular, Banho, Pomada",
+                imagem: "https://en.wikipedia.org/wiki/File:Kamomillasaunio_(Matricaria_recutita).JPG",
+                corFallback: "#ca8a04",
+                resumoUso: "Alivia cólicas digestivas, estresse, irritações na pele e cansaço nos olhos.",
+                propriedades: "Contém camazuleno e apigenina, compostos com potente ação antiespasmódica, digestiva, calmante leve e anti-inflamatória.",
+                comoUsar: "Chá digestivo e calmante: Coloque 1 colher de sopa de flores secas em 1 xícara de água quente, tampe por 8 minutos e coe. Compressa fria: Prepare um chá forte, deixe gelar e aplique com algodão sobre pálpebras inchadas ou pele irritada por 15 minutos.",
+                precaucoes: "Pessoas alérgicas a plantas da família Asteraceae (como margaridas e ambrósia) podem apresentar reações alérgicas."
+            },
+            {
+                id: 3,
+                nome: "Calêndula",
+                cientifico: "Calendula officinalis",
+                categoria: "medicinal",
+                origem: "Sul da Europa e Mediterrâneo",
+                formasUso: "Pomada, Infusão Tópica, Óleo Macerado, Gargarejo",
+                imagem: "https://commons.wikimedia.org/wiki/Special:FilePath/Calendula_officinalis_002.JPG?width=600",
+                corFallback: "#ea580c",
+                resumoUso: "Excelente cicatrizante para queimaduras leves, assaduras, cortes e inflamações na garganta.",
+                propriedades: "Rica em flavonoides, triterpenos e carotenoides que estimulam a regeneração tecidual e combatem bactérias e fungos na pele.",
+                comoUsar: "Uso externo (Lavar feridas/Gargarejo): Ferva 2 colheres de sopa de flores em 250 ml de água por 5 minutos, deixe amornar e use para higienizar irritações cutâneas ou fazer gargarejos. Óleo macerado: Deixe flores secas submersas em azeite extravirgem por 30 dias ao abrigo da luz.",
+                precaucoes: "Uso interno não é recomendado para gestantes e lactantes devido ao potencial estímulo uterino."
+            },
+            {
+                id: 4,
+                nome: "Equinácea",
+                cientifico: "Echinacea purpurea",
+                categoria: "medicinal",
+                origem: "América do Norte",
+                formasUso: "Tintura, Chá, Cápsulas, Extrato Líquido",
+                imagem: "https://commons.wikimedia.org/wiki/Special:FilePath/Echinacea_purpurea_002.JPG?width=600",
+                corFallback: "#9333ea",
+                resumoUso: "Fortalece o sistema imunológico e auxilia na prevenção e alívio de gripes e resfriados.",
+                propriedades: "Estimula a atividade dos glóbulos brancos (macrófagos) graças às alcamidas e polissacarídeos, oferecendo ação imunomoduladora e antiviral.",
+                comoUsar: "Decocção rápida: Ferva 1 colher de chá de pétalas e raízes secas em 200 ml de água por 5 minutos, deixe repousar mais 5 minutos e coe. Tomar até 2 vezes ao dia nos primeiros sinais de resfriado por no máximo 10 dias seguidos.",
+                precaucoes: "Não deve ser usada por pessoas com doenças autoimunes (como lúpus ou esclerose múltipla) ou em uso de imunossupressores."
+            },
+            {
+                id: 5,
+                nome: "Hibisco",
+                cientifico: "Hibiscus sabdariffa",
+                categoria: "medicinal",
+                origem: "África Tropical e Ásia",
+                formasUso: "Chá Quente ou Gelado, Xarope, Extrato",
+                imagem: "https://commons.wikimedia.org/wiki/Special:FilePath/Hibiscus_sabdariffa_flower.jpg?width=600",
+                corFallback: "#be123c",
+                resumoUso: "Diurético natural, antioxidante, auxilia no controle da pressão arterial e retenção de líquidos.",
+                propriedades: "Abundante em antocianinas, vitamina C e ácidos orgânicos que combatem radicais livres, auxiliam o metabolismo lipídico e promovem diurese.",
+                comoUsar: "Infusão: Aqueça 250 ml de água até levantar fervura, desligue o fogo, adicione 1 colher de sopa de cálices secos de hibisco e abafe por 5 a 7 minutos. Pode ser consumido puro, com canela ou gelado com hortelã.",
+                precaucoes: "Pessoas com pressão baixa (hipotensão) devem evitar o consumo excessivo. Contraindicado para gestantes e tentantes."
+            },
+            {
+                id: 6,
+                nome: "Maracujá / Flor-da-Paixão",
+                cientifico: "Passiflora incarnata",
+                categoria: "medicinal",
+                origem: "América Tropical e Subtropical",
+                formasUso: "Infusão, Tintura, Extrato Seco",
+                imagem: "https://commons.wikimedia.org/wiki/Special:FilePath/Passiflora_incarnata_001.JPG?width=600",
+                corFallback: "#6b21a8",
+                resumoUso: "Combate a agitação nervosa, insônia, palpitações emocionais e tensão muscular.",
+                propriedades: "Rica em flavonoides (vitexina e crisina) que aumentam os níveis de GABA no cérebro, promovendo relaxamento sem causar dependência.",
+                comoUsar: "Infusão noturna: Coloque 1 colher de sopa de folhas e flores secas em 200 ml de água fervente, abafe por 10 minutos, coe e beba 30 a 40 minutos antes de deitar.",
+                precaucoes: "Pode potencializar o efeito de medicamentos sedativos, ansiolíticos e bebidas alcoólicas. Evite dirigir após o consumo."
+            },
+            {
+                id: 7,
+                nome: "Valeriana",
+                cientifico: "Valeriana officinalis",
+                categoria: "medicinal",
+                origem: "Europa e Ásia",
+                formasUso: "Infusão Noturna, Tintura, Cápsulas",
+                imagem: "https://commons.wikimedia.org/wiki/Special:FilePath/Valeriana_officinalis_002.JPG?width=600",
+                corFallback: "#c084fc",
+                resumoUso: "Um dos sedativos fitoterápicos mais eficazes para insônia crônica e ansiedade intensa.",
+                propriedades: "Seus ácidos valerênicos e valepotriatos modulam os receptores GABA, reduzindo o tempo necessário para adormecer e melhorando a qualidade do sono.",
+                comoUsar: "Infusão: Use 1 colher de chá de flores/raízes secas em 200 ml de água quente (não fervente, para preservar os óleos voláteis), abafe por 10 minutos e beba 45 minutos antes de dormir.",
+                precaucoes: "Não combine com medicamentos para dormir, ansiolíticos ou álcool. Não recomendada na gravidez ou lactação."
+            },
+            {
+                id: 8,
+                nome: "Arnica",
+                cientifico: "Arnica montana",
+                categoria: "medicinal",
+                origem: "Regiões Montanhosas da Europa",
+                formasUso: "Gel, Pomada, Tintura para Compressa (Uso Externo)",
+                imagem: "https://commons.wikimedia.org/wiki/Special:FilePath/Arnica_montana_002.JPG?width=600",
+                corFallback: "#d97706",
+                resumoUso: "Potente anti-inflamatório tópico para hematomas, contusões, torções e dores musculares.",
+                propriedades: "Contém helenalina, substância que reduz rapidamente o inchaço, melhora a circulação local e alivia a dor pós-trauma.",
+                comoUsar: "Uso exclusivamente externo: Aplique pomada ou gel de arnica sobre a região arroxeada ou dolorida 2 a 3 vezes ao dia, massageando suavemente. Compressa: Dilua 1 colher de sopa de tintura de arnica em 200 ml de água fria e aplique com gaze.",
+                precaucoes: "TÓXICA SE INGERIDA. Nunca aplique arnica sobre feridas abertas, cortes sangrantes ou mucosas."
+            },
+            {
+                id: 9,
+                nome: "Hipérico / Erva-de-São-João",
+                cientifico: "Hypericum perforatum",
+                categoria: "medicinal",
+                origem: "Europa e Ásia",
+                formasUso: "Infusão, Óleo Macerado Cicatrizante, Tintura",
+                imagem: "https://commons.wikimedia.org/wiki/Special:FilePath/Hypericum_perforatum_002.JPG?width=600",
+                corFallback: "#eab308",
+                resumoUso: "Auxilia no equilíbrio do humor em casos leves de desânimo e regenera queimaduras e nervos periféricos.",
+                propriedades: "Contém hipericina e hiperforina, compostos que atuam na recaptação de neurotransmissores e possuem forte ação anti-inflamatória tópica.",
+                comoUsar: "Infusão: Adicione 1 colher de chá de flores secas em 200 ml de água fervente, abafe por 10 minutos e coe. Óleo vermelho (uso externo): Macere flores frescas em azeite ao sol por 3 semanas para aplicar em pequenas queimaduras ou dores nevrálgicas.",
+                precaucoes: "Interage com diversos medicamentos (anticoncepcionais, antidepressivos, anticoagulantes) e pode causar fotossensibilidade na pele."
+            },
+            {
+                id: 10,
+                nome: "Borragem",
+                cientifico: "Borago officinalis",
+                categoria: "medicinal",
+                origem: "Região do Mediterrâneo",
+                formasUso: "Flores Comestíveis, Infusão Sudorífica, Óleo",
+                imagem: "https://commons.wikimedia.org/wiki/Special:FilePath/Borago_officinalis_002.JPG?width=600",
+                corFallback: "#2563eb",
+                resumoUso: "Alivia sintomas da TPM, hidrata a pele seca e auxilia em estados febris leves.",
+                propriedades: "Suas sementes e flores contêm ácido gama-linolênico (GLA), um ômega-6 essencial para o equilíbrio hormonal e saúde da barreira cutânea.",
+                comoUsar: "Uso culinário: Suas flores azuis em formato de estrela têm sabor refrescante de pepino e podem decorar bebidas, gelos aromatizados e saladas. Infusão ocasional: 1 colher de chá de flores em 200 ml de água quente por 5 minutos.",
+                precaucoes: "Contém pequenas quantidades de alcaloides pirrolizidínicos; evite o consumo interno diário por períodos prolongados e não utilize na gestação."
+            },
+            {
+                id: 11,
+                nome: "Dente-de-Leão",
+                cientifico: "Taraxacum officinale",
+                categoria: "medicinal",
+                origem: "Europa e Ásia",
+                formasUso: "Chá, Salada (PANC), Tintura Depurativa",
+                imagem: "https://commons.wikimedia.org/wiki/Special:FilePath/Taraxacum_officinale_002.JPG?width=600",
+                corFallback: "#eab308",
+                resumoUso: "Desintoxicante hepático, estimula a digestão e atua como diurético rico em potássio.",
+                propriedades: "Possui taraxacina, vitaminas A, C e K e minerais que estimulam a produção de bile pelo fígado e limpam o trato urinário.",
+                comoUsar: "Infusão: Utilize 1 colher de sopa de flores e folhas secas em 250 ml de água quente por 10 minutos. Culinária: As pétalas frescas e jovens podem ser salpicadas cruas em saladas nutritivas.",
+                precaucoes: "Contraindicado para pessoas com obstrução dos ductos biliares, cálculos na vesícula ou úlcera péptica ativa."
+            },
+            {
+                id: 12,
+                nome: "Sabugueiro",
+                cientifico: "Sambucus nigra",
+                categoria: "medicinal",
+                origem: "Europa e Norte da África",
+                formasUso: "Infusão Sudorífica, Xarope, Inalação",
+                imagem: "https://commons.wikimedia.org/wiki/Special:FilePath/Sambucus_nigra_002.JPG?width=600",
+                corFallback: "#cbd5e1",
+                resumoUso: "Combate febre, gripes, sinusite e congestão nasal através do estímulo à transpiração.",
+                propriedades: "Rica em rutina, quercetina e mucilagens com ação antiviral, diaforética (induz suor benéfico) e anti-inflamatória das vias aéreas.",
+                comoUsar: "Chá para resfriados: Adicione 1 colher de sopa de flores secas de sabugueiro em 250 ml de água fervente, abafe por 10 minutos, coe e beba ainda morno.",
+                precaucoes: "Utilize apenas as flores secas ou bagas bem cozidas; folhas, cascas e frutos verdes crus contêm glicosídeos cianogênicos tóxicos."
+            },
+            {
+                id: 13,
+                nome: "Trevo-Vermelho",
+                cientifico: "Trifolium pratense",
+                categoria: "medicinal",
+                origem: "Europa, Ásia Ocidental e Noroeste da África",
+                formasUso: "Infusão, Xarope para Tosse, Compressa",
+                imagem: "https://commons.wikimedia.org/wiki/Special:FilePath/Trifolium_pratense_002.JPG?width=600",
+                corFallback: "#db2777",
+                resumoUso: "Alivia ondas de calor da menopausa, acalma tosse espasmódica e auxilia na saúde da pele.",
+                propriedades: "Fonte natural de isoflavonas (fitoestrógenos como biochanina A e formononetina), além de minerais como cálcio, magnésio e potássio.",
+                comoUsar: "Infusão: Coloque 1 a 2 colheres de chá de flores secas em 200 ml de água fervente, abafe por 10 minutos, coe e consuma até 2 vezes ao dia.",
+                precaucoes: "Contraindicado para gestantes, lactantes, pessoas com histórico de câncer hormônio-dependente ou em uso de anticoagulantes."
+            },
+            {
+                id: 14,
+                nome: "Malva",
+                cientifico: "Malva sylvestris",
+                categoria: "medicinal",
+                origem: "Europa, Norte da África e Ásia",
+                formasUso: "Gargarejo, Infusão Emoliente, Bochecho, Compressa",
+                imagem: "https://commons.wikimedia.org/wiki/Special:FilePath/Malva_sylvestris_002.JPG?width=600",
+                corFallback: "#9333ea",
+                resumoUso: "Suaviza dores de garganta, aftas, gengivite, tosse seca e irritações gástricas.",
+                propriedades: "Riquíssima em mucilagens hidratantes e antocianinas (malvina) que formam uma camada protetora sobre mucosas inflamadas.",
+                comoUsar: "Infusão ou gargarejo: Adicione 1 colher de sopa de flores secas em 200 ml de água quente, abafe por 10 minutos e coe. Use morno para gargarejos na garganta ou bochechos bucais.",
+                precaucoes: "Planta bastante segura; apenas evite ingerir simultaneamente com medicamentos orais, pois as mucilagens podem reduzir levemente sua absorção."
+            },
+            {
+                id: 15,
+                nome: "Jasmim",
+                cientifico: "Jasminum officinale",
+                categoria: "medicinal",
+                origem: "Ásia (Irã, Índia e China)",
+                formasUso: "Chá Verde Aromatizado, Óleo Essencial, Banho",
+                imagem: "https://commons.wikimedia.org/wiki/Special:FilePath/Jasminum_officinale_001.JPG?width=600",
+                corFallback: "#f8fafc",
+                resumoUso: "Eleva o humor, reduz a fadiga mental, alivia cólicas e melhora a elasticidade da pele.",
+                propriedades: "Seus compostos aromáticos (acetato de benzila e indol) atuam no sistema límbico reduzindo o estresse e equilibrando emoções.",
+                comoUsar: "Chá aromático: Misture 1 colher de chá de botões secos de jasmim com água a 80°C (não fervente, para não amargar) e abafe por 4 minutos. Aromaterapia: Use 3 gotas do óleo essencial no difusor ambiental.",
+                precaucoes: "Evite o uso de óleo essencial de jasmim durante a gestação."
+            },
+            {
+                id: 16,
+                nome: "Flor-de-Lótus",
+                cientifico: "Nelumbo nucifera",
+                categoria: "medicinal",
+                origem: "Ásia Tropical e Austrália",
+                formasUso: "Chá dos Estames/Pétalas, Infusão Calmante",
+                imagem: "https://commons.wikimedia.org/wiki/Special:FilePath/Nelumbo_nucifera_001.JPG?width=600",
+                corFallback: "#f472b6",
+                resumoUso: "Tradicional na medicina oriental para acalmar a mente, aliviar palpitações e refrescar o organismo.",
+                propriedades: "Contém alcaloides (nuciferina e nelumbina) e flavonoides antioxidantes com ação relaxante suave, adstringente e cardioprotetora.",
+                comoUsar: "Infusão oriental: Coloque 1 colher de chá de pétalas ou estames secos de lótus em 200 ml de água a 85°C, abafe por 5 minutos, coe e beba morno.",
+                precaucoes: "Evitar o consumo excessivo em casos de constipação intestinal severa ou durante a gestação."
+            },
+            {
+                id: 17,
+                nome: "Capuchinha",
+                cientifico: "Tropaeolum majus",
+                categoria: "medicinal",
+                origem: "América do Sul (Andes)",
+                formasUso: "Saladas, Pratos Decorados, Tintura",
+                imagem: "https://encrypted-tbn2.gstatic.com/licensed-image?q=tbn:ANd9GcQqHJ6TImXsuLKwNtgPK2JUX3NSeZWS213_rctRzRViRd577ArisNQFi9GLcujagZs6VB_BuJHwZwpLK78",
+                corFallback: "#ea580c",
+                resumoUso: "Rica em vitamina C, propriedades antibacterianas e expectorantes.",
+                propriedades: "Contém glucosinolatos que auxiliam na imunidade e saúde respiratória.",
+                comoUsar: "Consumo cru das flores e folhas em saladas (sabor levemente picante).",
+                precaucoes: "Pessoas com problemas renais graves devem consumir com moderação."
+            },
+            {
+                id: 18,
+                nome: "Rosa-Branca",
+                cientifico: "Rosa centifolia",
+                categoria: "medicinal",
+                origem: "Ásia e Europa",
+                formasUso: "Água de Rosas, Chá Adstringente, Compressa",
+                imagem: "https://encrypted-tbn1.gstatic.com/licensed-image?q=tbn:ANd9GcTd1aN9-MFxE9FNZDCRwtZgLKERO8bEYW9tV91GNmeksfDQWU7EfO8nDUMHCJIgnfsVsq69gLmS9L1DqXQ",
+                corFallback: "#fbcfe8",
+                resumoUso: "Adstringente suave, alivia irritações nos olhos e tonifica a pele.",
+                propriedades: "Taninos e óleos essenciais com ação calmante e cicatrizante.",
+                comoUsar: "Compressas frias com infusão de pétalas para refrescar a pele.",
+                precaucoes: "Certifique-se de usar pétalas livres de agrotóxicos."
+            },
+
+            {
+                id: 19,
+                nome: "Girassol",
+                cientifico: "Helianthus annuus",
+                categoria: "ornamental",
+                origem: "América do Norte",
+                formasUso: "Arranjos Florais, Decoração de Ambientes",
+                imagem: "https://encrypted-tbn0.gstatic.com/licensed-image?q=tbn:ANd9GcRe-KSijY7aUBUSOcMb2LWAbcJZLuiViopxFeG5XpXDcQRdCFEMPa1klXENsqqP3tnxYSpVec8xcJ0n3Sw",
+                corFallback: "#eab308",
+                resumoUso: "Símbolo de alegria e vitalidade, amplamente cultivado na ornamentação.",
+                propriedades: "Suas sementes fornecem óleo nutritivo, mas ornamentalmente destaca-se pelo porte imponente.",
+                comoUsar: "Cultivo em jardins ensolarados ou vasos de grande porte; corte fresco em jarros.",
+                precaucoes: "Nenhuma toxicidade significativa conhecida para uso ornamental."
+            },
+            {
+                id: 20,
+                nome: "Tulipa",
+                cientifico: "Tulipa gesneriana",
+                categoria: "ornamental",
+                origem: "Ásia Central e Turquia",
+                formasUso: "Buquês, Paisagismo de Inverno, Vasos",
+                imagem: "https://encrypted-tbn1.gstatic.com/licensed-image?q=tbn:ANd9GcQyOlFayEDFbaNPVROPhvrMlR9e-cELRexFW1fKDKo9n1gYGcwF3gPI-6D-_TTIsy3e9WKEndIgOiQ2YDE",
+                corFallback: "#ef4444",
+                resumoUso: "Elegância clássica em decorações de interiores e arranjos festivos.",
+                propriedades: "Planta bulbosa com grande variedade de cores vibrantes e formas geométricas.",
+                comoUsar: "Mantida em vasos frescos com água limpa e gelada para maior durabilidade.",
+                precaucoes: "Bulbos e folhas contêm tulipalina A, que pode causar irritação cutânea em animais de estimação se ingeridos."
+            },
+            {
+                id: 21,
+                nome: "Orquídea Phalaenopsis",
+                cientifico: "Phalaenopsis amabilis",
+                categoria: "ornamental",
+                origem: "Sudeste Asiático e Oceania",
+                formasUso: "Decoração Interna, Vasos Suspensos, Presentes",
+                imagem: "https://commons.wikimedia.org/wiki/Special:FilePath/Phalaenopsis_amabilis_001.JPG?width=600",
+                corFallback: "#f472b6",
+                resumoUso: "Sofisticação e durabilidade incomparáveis em ambientes internos.",
+                propriedades: "Epífita de longa floração com raízes aéreas adaptadas à claridade indireta.",
+                comoUsar: "Cultivo em substrato drenável (casca de pinus) com regas moderadas.",
+                precaucoes: "Planta pet-friendly (não tóxica para cães e gatos)."
+            },
+            {
+                id: 22,
+                nome: "Hortênsia",
+                cientifico: "Hydrangea macrophylla",
+                categoria: "ornamental",
+                origem: "Japão e Ásia Oriental",
+                formasUso: "Arbustiva de Jardim, Grandes Arranjos",
+                imagem: "https://commons.wikimedia.org/wiki/Special:FilePath/Hydrangea_macrophylla_002.JPG?width=600",
+                corFallback: "#3b82f6",
+                resumoUso: "Inflorescências globosas volumosas que mudam de cor conforme o solo.",
+                propriedades: "Indicadora natural de pH do solo (solos ácidos azuis, alcalinos rosados).",
+                comoUsar: "Plantio em canteiros úmidos com sombra parcial.",
+                precaucoes: "Folhas e flores contêm glicosídeos cianogênicos; tóxica se ingerida por animais."
+            },
+            {
+                id: 23,
+                nome: "Antúrio",
+                cientifico: "Anthurium andraeanum",
+                categoria: "ornamental",
+                origem: "Colômbia e Equador",
+                formasUso: "Decoração de Interiores, Vasos, Flores de Corte",
+                imagem: "https://commons.wikimedia.org/wiki/Special:FilePath/Anthurium_andraeanum_001.JPG?width=600",
+                corFallback: "#dc2626",
+                resumoUso: "Brilho ceroso característico e alta durabilidade em interiores.",
+                propriedades: "Sua bráctea vermelha brilhante protege a espiga central.",
+                comoUsar: "Ambientes internos com luz indireta e alta umidade.",
+                precaucoes: "Contém cristais de oxalato de cálcio; tóxico se ingerido por pets."
+            },
+            {
+                id: 24,
+                nome: "Copos-de-Leite",
+                cientifico: "Zantedeschia aethiopica",
+                categoria: "ornamental",
+                origem: "África do Sul",
+                formasUso: "Jardinagem de Lagos, Arranjos Clássicos",
+                imagem: "https://commons.wikimedia.org/wiki/Special:FilePath/Zantedeschia_aethiopica_001.JPG?width=600",
+                corFallback: "#f8fafc",
+                resumoUso: "Elegância escultural em decorações formais e casamentos.",
+                propriedades: "Espata branca pura envolvendo a espiga central amarela.",
+                comoUsar: "Cultivo em solos úmidos, margens de lagos ou vasos fundos.",
+                precaucoes: "Tóxica por ingestão devido à presença de cristais de oxalato."
+            },
+            {
+                id: 25,
+                nome: "Peônia",
+                cientifico: "Paeonia lactiflora",
+                categoria: "ornamental",
+                origem: "Ásia, Europa e Oeste da América do Norte",
+                formasUso: "Arranjos Luxuosos, Buquês de Noiva",
+                imagem: "https://commons.wikimedia.org/wiki/Special:FilePath/Paeonia_lactiflora_001.JPG?width=600",
+                corFallback: "#fb7185",
+                resumoUso: "Flores volumosas, perfumadas e símbolo de prosperidade.",
+                propriedades: "Perene rústica com floração deslumbrante na primavera.",
+                comoUsar: "Plantio em locais ensolarados com solo fértil e bem drenado.",
+                precaucoes: "Pequena toxicidade leve para animais se ingeridas em grande quantidade."
+            }
+        ];
+
+        let currentFilter = 'todas';
+        let searchQuery = '';
+
+        function renderFlowers(filteredList) {
+            const grid = document.getElementById('flowersGrid');
+            const emptyState = document.getElementById('emptyState');
+            const resultsCounter = document.getElementById('resultsCounter');
+            
+            grid.innerHTML = '';
+            resultsCounter.textContent = `Exibindo ${filteredList.length} de ${floresData.length}`;
+
+            if (filteredList.length === 0) {
+                emptyState.classList.remove('hidden');
+                return;
+            } else {
+                emptyState.classList.add('hidden');
+            }
+
+            filteredList.forEach(flor => {
+                const badgeClass = flor.categoria === 'medicinal' 
+                    ? 'bg-emerald-100 text-emerald-800 border-emerald-200' 
+                    : 'bg-purple-100 text-purple-800 border-purple-200';
+                const badgeText = flor.categoria === 'medicinal' ? 'Medicinal' : 'Ornamental';
+
+                const card = document.createElement('div');
+                card.className = "bg-white border border-lilac-200 rounded-3xl overflow-hidden hover:shadow-md transition-all duration-300 flex flex-col group cursor-pointer";
+                card.onclick = () => openModal(flor.id);
+
+                card.innerHTML = `
+                    <div class="relative h-48 w-full bg-lilac-200 overflow-hidden">
+                        <img src="${flor.imagem}" alt="${flor.nome}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.src='https://via.placeholder.com/400x300?text=Flor'; this.style.backgroundColor='${flor.corFallback}';">
+                        <div class="absolute top-3 left-3">
+                            <span class="px-2.5 py-1 rounded-full text-xs font-semibold border ${badgeClass} backdrop-blur-md bg-white/90">
+                                ${badgeText}
+                            </span>
+                        </div>
+                    </div>
+                    <div class="p-5 flex flex-col flex-grow">
+                        <h3 class="font-serif text-lg font-bold text-lilac-900 mb-1 group-hover:text-lilac-700 transition-colors">${flor.nome}</h3>
+                        <p class="text-xs italic text-lilac-600 mb-3">${flor.cientifico}</p>
+                        <p class="text-sm text-lilac-800 line-clamp-2 mb-4 flex-grow">${flor.resumoUso}</p>
+                        <div class="pt-3 border-t border-lilac-100 flex items-center justify-between text-xs font-semibold text-lilac-600">
+                            <span>Origem: ${flor.origem.split(' ')[0]}</span>
+                            <span class="text-lilac-700 group-hover:translate-x-1 transition-transform inline-flex items-center gap-1">Ver detalhes &rarr;</span>
+                        </div>
+                    </div>
+                    `;
+                grid.appendChild(card);
+            });
+        }
+
+        function filterAndSearch() {
+            let result = floresData;
+
+            if (currentFilter === 'medicinal') {
+                result = result.filter(f => f.categoria === 'medicinal');
+            } else if (currentFilter === 'ornamental') {
+                result = result.filter(f => f.categoria === 'ornamental');
+            }
+
+            if (searchQuery.trim() !== '') {
+                const query = searchQuery.toLowerCase();
+                result = result.filter(f => 
+                    f.nome.toLowerCase().includes(query) ||
+                    f.cientifico.toLowerCase().includes(query) ||
+                    f.origem.toLowerCase().includes(query) ||
+                    f.resumoUso.toLowerCase().includes(query) ||
+                    f.formasUso.toLowerCase().includes(query)
+                );
+            }
+
+            renderFlowers(result);
+        }
+
+        function setFilter(filter) {
+            currentFilter = filter;
+            const buqueSection = document.getElementById('buqueSection');
+            const flowersGrid = document.getElementById('flowersGrid');
+            const resultsHeader = document.getElementById('resultsHeader');
+            const sectionTitle = document.getElementById('sectionTitle');
+
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.classList.remove('bg-lilac-500', 'text-white', 'border-lilac-400');
+                btn.classList.add('bg-white', 'text-lilac-800', 'border-lilac-200');
+            });
+
+            const activeBtn = document.getElementById(`btn-${filter}`);
+            if (activeBtn) {
+                activeBtn.classList.remove('bg-white', 'text-lilac-800', 'border-lilac-200');
+                activeBtn.classList.add('bg-lilac-500', 'text-white', 'border-lilac-400');
+            }
+
+            if (filter === 'buque') {
+                buqueSection.classList.remove('hidden');
+                flowersGrid.classList.add('hidden');
+                resultsHeader.classList.add('hidden');
+            } else {
+                buqueSection.classList.add('hidden');
+                flowersGrid.classList.remove('hidden');
+                resultsHeader.classList.remove('hidden');
+
+                if (filter === 'todas') {
+                    sectionTitle.textContent = "Todas as Flores";
+                } else if (filter === 'medicinal') {
+                    sectionTitle.textContent = "Flores Medicinais";
+                } else if (filter === 'ornamental') {
+                    sectionTitle.textContent = "Flores Ornamentais";
+                }
+                filterAndSearch();
+            }
+        }
+
+        function handleSearch() {
+            const input = document.getElementById('searchInput');
+            const clearBtn = document.getElementById('clearSearchBtn');
+            searchQuery = input.value;
+
+            if (searchQuery.length > 0) {
+                clearBtn.classList.remove('hidden');
+            } else {
+                clearBtn.classList.add('hidden');
+            }
+
+            if (currentFilter === 'buque') {
+                setFilter('todas');
+            }
+            filterAndSearch();
+        }
+
+        function clearSearch() {
+            document.getElementById('searchInput').value = '';
+            document.getElementById('clearSearchBtn').classList.add('hidden');
+            searchQuery = '';
+            filterAndSearch();
+        }
+
+        function resetAllFilters() {
+            clearSearch();
+            setFilter('todas');
+        }
+
+        function openModal(id) {
+            const flor = floresData.find(f => f.id === id);
+            if (!flor) return;
+
+            document.getElementById('modalImage').src = flor.imagem;
+            document.getElementById('modalTitle').textContent = flor.nome;
+            document.getElementById('modalScientific').textContent = flor.cientifico;
+            document.getElementById('modalOrigin').textContent = flor.origem;
+            document.getElementById('modalForms').textContent = flor.formasUso;
+            document.getElementById('modalProperties').textContent = flor.propriedades;
+            document.getElementById('modalHowToUse').textContent = flor.comoUsar;
+            document.getElementById('modalPrecautions').textContent = flor.precaucoes;
+
+            const badge = document.getElementById('modalBadge');
+            if (flor.categoria === 'medicinal') {
+                badge.className = "inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800 border border-emerald-200";
+                badge.textContent = "Medicinal";
+            } else {
+                badge.className = "inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-purple-100 text-purple-800 border border-purple-200";
+                badge.textContent = "Ornamental";
+            }
+
+            document.getElementById('flowerModal').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            document.getElementById('flowerModal').classList.add('hidden');
+            document.body.style.overflow = 'auto';
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeModal();
+        });
+
+        
+        document.addEventListener('DOMContentLoaded', () => {
+            renderFlowers(floresData);
+            document.getElementById('count-todas').textContent = floresData.length;
+            document.getElementById('count-medicinal').textContent = floresData.filter(f => f.categoria === 'medicinal').length;
+            document.getElementById('count-ornamental').textContent = floresData.filter(f => f.categoria === 'ornamental').length;
+        });
+    </script>
+</body>
+</html>
